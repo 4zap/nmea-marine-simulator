@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.log
+*.bak
+.venv/
+.pytest_cache/
+
+# Private configuration
+config/local.json
+config/jette.json
+legacy_simulator.py

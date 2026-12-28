@@ -1,0 +1,172 @@
+{
+    "simulation": {
+        "mode": "cruise",
+        "timescale": 1.0,
+        "interval": 0.5
+    },
+    "nmea2000": {
+        "enabled": true,
+        "interface": "vcan0",
+        "source_address": 35,
+        "allow_physical_can": false
+    },
+    "nmea0183": {
+        "enabled": true,
+        "udp": {
+            "enabled": true,
+            "host": "127.0.0.1",
+            "ais_port": 10110,
+            "wind_port": 10111
+        }
+    },
+    "influxdb": {
+        "enabled": false,
+        "host": "127.0.0.1",
+        "port": 8086,
+        "database": "marine_simulator",
+        "timeout": 3,
+        "retry_interval": 5
+    },
+    "navigation": {
+        "route": [
+            [
+                52.5757,
+                13.2536
+            ],
+            [
+                52.578,
+                13.257
+            ],
+            [
+                52.576,
+                13.259
+            ],
+            [
+                52.5735,
+                13.254
+            ]
+        ]
+    },
+    "ais": {
+        "enabled": true,
+        "position_interval": 3.0,
+        "static_interval": 30.0,
+        "ships": [
+            {
+                "enabled": true,
+                "name": "SIM ALEXANDER",
+                "mmsi": 999000001,
+                "imo": 0,
+                "callsign": "SIM001",
+                "ais_class": "A",
+                "type": 60,
+                "length": 25,
+                "width": 6,
+                "draught": 1.8,
+                "gps_offset_stern": 3,
+                "gps_offset_port": 3,
+                "speed": 5.0,
+                "navigation_status": 0,
+                "destination": "SIMULATION",
+                "eta": null,
+                "route_direction": 1
+            },
+            {
+                "enabled": true,
+                "name": "SIM BERTA",
+                "mmsi": 999000002,
+                "imo": 0,
+                "callsign": "SIM002",
+                "ais_class": "A",
+                "type": 37,
+                "length": 12,
+                "width": 4,
+                "draught": 1.2,
+                "gps_offset_stern": 4,
+                "gps_offset_port": 2,
+                "speed": 4.0,
+                "navigation_status": 0,
+                "destination": "SIMULATION",
+                "eta": null,
+                "route_direction": -1
+            },
+            {
+                "enabled": true,
+                "name": "SIM CHARLOTTE",
+                "mmsi": 999000003,
+                "imo": 0,
+                "callsign": "SIM003",
+                "ais_class": "A",
+                "type": 60,
+                "length": 30,
+                "width": 8,
+                "draught": 2.2,
+                "gps_offset_stern": 5,
+                "gps_offset_port": 4,
+                "speed": 6.0,
+                "navigation_status": 0,
+                "destination": "SIMULATION",
+                "eta": null,
+                "route_direction": 1
+            }
+        ]
+    },
+    "sensors": {
+        "mpu6050": false,
+        "bme680": false,
+        "radiation": false,
+        "temperature": true,
+        "battery": true,
+        "charger": true,
+        "gps": true,
+        "heading": true,
+        "ais": true,
+        "weather": true,
+        "flood": true
+    },
+    "web": {
+        "enabled": false,
+        "host": "127.0.0.1",
+        "port": 8090
+    },
+    "own_vessel": {
+        "name": "SIM OWN VESSEL",
+        "length": 10.0,
+        "width": 3.0,
+        "draught": 0.9,
+        "cruise_speed": 5.5,
+        "minimum_turn_speed": 3.0,
+        "maximum_rudder_angle": 25.0,
+        "roll_amplitude": 4.0,
+        "pitch_amplitude": 2.0,
+        "rough_sea_factor": 3.0
+    },
+    "environment": {
+        "depth": 5.0,
+        "depth_variation": 2.0,
+        "water_temperature": 12.0,
+        "water_temperature_variation": 0.3,
+        "wind_speed": 8.0,
+        "wind_speed_variation": 3.0,
+        "wind_angle": 45.0,
+        "wind_angle_variation": 20.0,
+        "air_temperature": 12.0,
+        "air_temperature_variation": 2.0,
+        "air_pressure": 1020.0,
+        "humidity": 55.0
+    },
+    "engine": {
+        "initial_temperature": 18.5,
+        "operating_temperature": 82.0,
+        "warmup_time_constant": 900.0
+    },
+    "electrical": {
+        "nominal_voltage": 12.0,
+        "charger_current": 15.0,
+        "bulk_voltage": 14.4,
+        "float_voltage": 13.8,
+        "storage_voltage": 13.25,
+        "initial_voltage": 12.5,
+        "reserve_battery_voltage": 12.85
+    }
+}
